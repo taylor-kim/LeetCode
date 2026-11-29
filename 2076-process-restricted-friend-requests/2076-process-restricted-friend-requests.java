@@ -118,12 +118,15 @@ class Solution {
 
     class UnionFind {
         int[] parents;
+        int[] ranks;
 
         UnionFind(int n) {
             parents = new int[n];
+            ranks = new int[n];
 
             for (int i = 0; i < n; i++) {
                 parents[i] = i;
+                ranks[i] = 0;
             }
         }
 
@@ -133,13 +136,15 @@ class Solution {
 
             if (a == b) return;
 
-            if (a > b) {
-                int temp = a;
-                a = b;
-                b = temp;
-            }
+            if (ranks[a] >= ranks[b]) {
+                parents[b] = a;
 
-            parents[b] = a;
+                if (ranks[a] == ranks[b]) {
+                    ranks[a]++;
+                }
+            } else {
+                parents[a] = b;
+            }
         }
 
         int find(int a) {
