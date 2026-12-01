@@ -1,9 +1,9 @@
 class Solution {
     public int nthUglyNumber(int n, int a, int b, int c) {
-        return mySol3_by_hint_and_search(n, a, b, c);
+        return mySol3_by_hint_and_search_and_gpt(n, a, b, c);
     }
 
-    public int mySol3_by_hint_and_search(int n, int a, int b, int c) {
+    public int mySol3_by_hint_and_search_and_gpt(int n, int a, int b, int c) {
         long lo = 1;
         long hi = 2 * (int)Math.pow(10, 9) + 1;
 
