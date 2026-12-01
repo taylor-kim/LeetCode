@@ -7,10 +7,16 @@ class Solution {
         long lo = 1;
         long hi = 2 * (int)Math.pow(10, 9) + 1;
 
+        long lcm = lcm(a, lcm(b, c));
+
+        long abLcm = lcm(a, b);
+        long bcLcm = lcm(b, c);
+        long caLcm = lcm(c, a);
+
         while (lo < hi) {
             long mid = lo + (hi - lo) / 2;
 
-            if (count2(mid, a, b, c) < (long)n) {
+            if (count2(mid, a, b, c, lcm, abLcm, bcLcm, caLcm) < (long)n) {
                 lo = mid + 1;
             } else {
                 hi = mid;
@@ -20,13 +26,11 @@ class Solution {
         return (int)lo;
     }
 
-    private long count2(long n, long a, long b, long c) {
-        long lcm = lcm(a, lcm(b, c));
-
+    private long count2(long n, long a, long b, long c, long lcm, long abLcm, long bcLcm, long caLcm) {
         long total = n / a + n / b + n / c;
-        long aAndB = n / lcm(a, b);
-        long bAndC = n / lcm(b, c);
-        long cAndA = n / lcm(c, a);
+        long aAndB = n / abLcm;
+        long bAndC = n / bcLcm;
+        long cAndA = n / caLcm;
         long aAndBAndC = n / lcm;
 
         return total - aAndB - bAndC - cAndA + aAndBAndC;
