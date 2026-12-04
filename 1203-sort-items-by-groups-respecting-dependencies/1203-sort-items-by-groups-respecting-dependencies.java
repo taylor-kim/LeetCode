@@ -1,9 +1,9 @@
 class Solution {
     public int[] sortItems(int n, int m, int[] group, List<List<Integer>> beforeItems) {
-        return mySol(n, m, group, beforeItems);
+        return mySol_with_gpt(n, m, group, beforeItems);
     }
 
-    public int[] mySol(int n, int m, int[] group, List<List<Integer>> beforeItems) {
+    public int[] mySol_with_gpt(int n, int m, int[] group, List<List<Integer>> beforeItems) {
         Map<Integer, List<Integer>> graph = new HashMap();
         int[] indegree = new int[n];
         Map<Integer, Set<Integer>> indGroups = new HashMap();
@@ -44,10 +44,10 @@ class Solution {
             }
         }
 
-        if (hasCycle(graph, n)) {
-            // System.out.println("hasCycle");
-            return new int[0];
-        }
+        // if (hasCycle(graph, n)) {
+        //     // System.out.println("hasCycle");
+        //     return new int[0];
+        // }
 
         // System.out.println(indGroups);
         // System.out.println(graph);
