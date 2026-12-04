@@ -44,10 +44,10 @@ class Solution {
             }
         }
 
-        // if (hasCycle(graph, n)) {
-        //     // System.out.println("hasCycle");
-        //     return new int[0];
-        // }
+        if (hasCycle(graph, n)) {
+            // System.out.println("hasCycle");
+            return new int[0];
+        }
 
         // System.out.println(indGroups);
         // System.out.println(graph);
@@ -82,9 +82,9 @@ class Solution {
             }
         }
 
-        if (processed != n) {
-            return new int[0];
-        }
+        // if (processed != n) {
+        //     return new int[0];
+        // }
 
         for (int i = 0; i < vg; i++) {
             if (indGroups.get(i).size() == 0) {
@@ -134,9 +134,8 @@ class Solution {
     }
 
     private boolean hasCycle(Map<Integer, List<Integer>> graph, int node, boolean[] visit, boolean[] stack) {
-        if (stack[node]) return true;
-
         if (visit[node]) return false;
+        if (stack[node]) return true;
 
         stack[node] = true;
         visit[node] = true;
