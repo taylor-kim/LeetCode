@@ -82,9 +82,9 @@ class Solution {
             }
         }
 
-        // if (processed != n) {
-        //     return new int[0];
-        // }
+        if (processed != n) {
+            return new int[0];
+        }
 
         for (int i = 0; i < vg; i++) {
             if (indGroups.get(i).size() == 0) {
