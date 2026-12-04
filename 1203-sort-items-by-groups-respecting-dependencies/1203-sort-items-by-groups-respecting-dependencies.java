@@ -44,10 +44,10 @@ class Solution {
             }
         }
 
-        if (hasCycle(graph, n)) {
-            // System.out.println("hasCycle");
-            return new int[0];
-        }
+        // if (hasCycle(graph, n)) {
+        //     // System.out.println("hasCycle");
+        //     return new int[0];
+        // }
 
         // System.out.println(indGroups);
         // System.out.println(graph);
@@ -67,8 +67,11 @@ class Solution {
             map.put(i, new ArrayList());
         }
 
+        int processed = 0;
+
         while (!queue.isEmpty()) {
             int item = queue.poll();
+            processed++;
 
             map.get(group[item]).add(item);
 
@@ -77,6 +80,10 @@ class Solution {
                     queue.add(next);
                 }
             }
+        }
+
+        if (processed != n) {
+            return new int[0];
         }
 
         for (int i = 0; i < vg; i++) {
