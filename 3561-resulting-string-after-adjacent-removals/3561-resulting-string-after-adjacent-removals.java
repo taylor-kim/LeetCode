@@ -1,6 +1,25 @@
 class Solution {
     public String resultingString(String s) {
-        return mySol(s);
+        return editorial(s);
+    }
+
+    public String editorial(String s) {
+        StringBuilder stack = new StringBuilder();
+
+        for (char c : s.toCharArray()) {
+            if (!stack.isEmpty()) {
+                int diff = Math.abs(stack.charAt(stack.length() - 1) - c);
+
+                if (diff == 1 || diff == 25) {
+                    stack.deleteCharAt(stack.length() - 1);
+                    continue;
+                }
+            }
+
+            stack.append(c);
+        }
+
+        return stack.toString();
     }
 
     public String mySol(String s) {
