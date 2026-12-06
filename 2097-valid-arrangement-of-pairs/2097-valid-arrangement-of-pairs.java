@@ -35,22 +35,26 @@ class Solution {
 
         if (start == -1) start = pairs[0][0];
 
-        // Stack<Integer> stack = new Stack();
-        // Set<Integer> visit = new HashSet();
+        Stack<Integer> stack = new Stack();
 
-        // stack.push(start);
+        stack.push(start);
 
         List<Integer> path = new ArrayList();
 
-        // while (!stack.isEmpty()) {
-        //     int node = stack.pop();
+        while (!stack.isEmpty()) {
+            int node = stack.peek();
 
-        //     while (edges.containsKey(node) && edges.get(node).size() > 0) {
-        //         int next = edges.get(node)
-        //     }
-        // }
+            List<Integer> nexts = edges.get(node);
 
-        try_dfs(start, edges, path);
+            if (nexts != null && nexts.size() > 0) {
+                int next = nexts.remove(nexts.size() - 1);
+
+                stack.push(next);
+            } else {
+                path.add(node);
+                stack.pop();
+            }
+        }
 
         Collections.reverse(path);
 
