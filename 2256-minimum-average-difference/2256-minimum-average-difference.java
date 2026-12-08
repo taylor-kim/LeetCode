@@ -17,7 +17,8 @@ class Solution {
             rSum -= nums[i];
 
             long lav = lSum / (i + 1);
-            long rav = nums.length - i - 1 != 0 ? rSum / (nums.length - i - 1) : 0;
+            // long rav = nums.length - i - 1 != 0 ? rSum / (nums.length - i - 1) : 0;
+            long rav = rSum / Math.max(nums.length - i - 1, 1);
             long diff = Math.abs(lav - rav);
 
             if (minDiff > diff) {
