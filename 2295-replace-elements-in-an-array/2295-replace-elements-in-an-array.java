@@ -1,6 +1,27 @@
 class Solution {
     public int[] arrayChange(int[] nums, int[][] operations) {
-        return mySol_improved(nums, operations);
+        return editorial(nums, operations);
+    }
+
+    public int[] editorial(int[] nums, int[][] operations) {
+        Map<Integer, Integer> indices = new HashMap();
+
+        for (int i = 0; i < nums.length; i++) {
+            indices.put(nums[i], i);
+        }
+
+        for (int[] op : operations) {
+
+            int removed = indices.remove(op[0]);
+
+            indices.put(op[1], removed);
+        }
+
+        for (int num : indices.keySet()) {
+            nums[indices.get(num)] = num;
+        }
+
+        return nums;
     }
 
     public int[] mySol_improved(int[] nums, int[][] operations) {
