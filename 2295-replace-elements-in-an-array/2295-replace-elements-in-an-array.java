@@ -11,14 +11,11 @@ class Solution {
         }
 
         for (int[] op : operations) {
+            int index = indices.remove(op[0]);
 
-            int removed = indices.remove(op[0]);
+            indices.put(op[1], index);
 
-            indices.put(op[1], removed);
-        }
-
-        for (int num : indices.keySet()) {
-            nums[indices.get(num)] = num;
+            nums[index] = op[1];
         }
 
         return nums;
