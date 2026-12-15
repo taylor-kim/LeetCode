@@ -1,6 +1,30 @@
 class Solution {
     public int[][] findFarmland(int[][] land) {
-        return mySol_improved(land);
+        return official_greedy(land);
+    }
+
+    public int[][] official_greedy(int[][] land) {
+        int m = land.length;
+        int n = land[0].length;
+
+        List<int[]> list = new ArrayList();
+
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (land[i][j] == 1) {
+                    int r2, c2 = 0;
+                    for (r2 = i; r2 < m && land[r2][j] == 1; r2++) {
+                        for (c2 = j; c2 < n && land[r2][c2] == 1; c2++) {
+                            land[r2][c2] = 2;
+                        }
+                    }
+
+                    list.add(new int[] {i, j, r2 - 1, c2 - 1});
+                }
+            }
+        }
+
+        return list.stream().toArray(int[][]::new);
     }
 
     public int[][] mySol_improved(int[][] land) {
