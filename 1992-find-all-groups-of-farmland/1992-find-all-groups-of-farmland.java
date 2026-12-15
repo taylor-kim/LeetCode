@@ -1,6 +1,59 @@
 class Solution {
     public int[][] findFarmland(int[][] land) {
-        return mySol(land);
+        return mySol_improved(land);
+    }
+
+    public int[][] mySol_improved(int[][] land) {
+        int m = land.length;
+        int n = land[0].length;
+
+        List<int[]> list = new ArrayList();
+
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (land[i][j] == 1) {
+                    int[] coordinates = {-1, -1, -1, -1};
+
+                    topdown(land, i, j, coordinates);
+
+                    list.add(coordinates);
+                }
+            }
+        }
+
+        return list.stream().toArray(int[][]::new);
+    }
+
+    private void topdown(int[][] land, int i, int j, int[] coordinates) {
+        land[i][j] = -1;
+
+        if (coordinates[0] < 0) {
+            coordinates[0] = i;
+            coordinates[1] = j;
+            coordinates[2] = i;
+            coordinates[3] = j;
+        } else {
+            int cols = land[0].length;
+
+            int a = coordinates[2] * cols + coordinates[3];
+            int b = i * cols + j;
+
+            if (a < b) {
+                coordinates[2] = i;
+                coordinates[3] = j;
+            }
+        }
+
+        int[][] dirs = { {0, 1}, {0, -1}, {1, 0}, {-1, 0} };
+
+        for (int[] dir : dirs) {
+            int ni = i + dir[0];
+            int nj = j + dir[1];
+
+            if (isValid(land, ni, nj) && land[ni][nj] == 1) {
+                topdown(land, ni, nj, coordinates);
+            }
+        }
     }
 
     public int[][] mySol(int[][] land) {
