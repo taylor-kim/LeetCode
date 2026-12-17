@@ -11,9 +11,7 @@ class Solution {
         int[][] prefix = new int[n][2];
         int[][] suffix = new int[n][2];
         prefix[0][0] = 1;
-        prefix[0][1] = 2;
         suffix[n - 1][0] = 1;
-        suffix[n - 1][1] = 3;
 
         int ans = 2;
 
