@@ -52,16 +52,17 @@ class Solution {
 
             int diff = d / 2;
 
+            if (prefix[i - 1][1] == diff && suffix[i + 1][1] == diff) {
+                ans = Math.max(ans, prefix[i - 1][0] + 1 + suffix[i + 1][0]);
+                continue;
+            }
+
             if (prefix[i - 1][1] == diff) {
                 ans = Math.max(ans, prefix[i - 1][0] + 2);
             }
 
             if (suffix[i + 1][1] == diff) {
                 ans = Math.max(ans, suffix[i + 1][0] + 2);
-            }
-
-            if (prefix[i - 1][1] == diff && suffix[i + 1][1] == diff) {
-                ans = Math.max(ans, prefix[i - 1][0] + 1 + suffix[i + 1][0]);
             }
         }
 
