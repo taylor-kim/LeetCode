@@ -16,8 +16,9 @@ class Solution {
             while (change + 1 < m && t.charAt(change + 1) != ch) {
                 change++;
             }
+            change++;
 
-            change = Math.min(change + 1, match + 1);
+            change = Math.min(change, match + 1);
 
             while (match + 1 < m && t.charAt(match + 1) != ch) {
                 match++;
