@@ -8,7 +8,7 @@ class Solution {
         int m = t.length();
 
         int match = -1;
-        int change = 0;
+        int change = -1;
 
         for (int i = 0; i < n; i++) {
             int ch = s.charAt(i);
