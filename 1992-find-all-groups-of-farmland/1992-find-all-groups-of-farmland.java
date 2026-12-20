@@ -5,7 +5,7 @@ class Solution {
 
     public int[][] official_bfs(int[][] land) {
         int[][] dir = {
-            {-1, 0}, {0, -1}, {0, 1}, {1, 0}
+            {0, 1}, {1, 0}, {-1, 0}, {0, -1}
         };
 
         List<int[]> list = new ArrayList();
