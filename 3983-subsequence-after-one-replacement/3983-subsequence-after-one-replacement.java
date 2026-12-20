@@ -7,6 +7,8 @@ class Solution {
         int n = s.length();
         int m = t.length();
 
+        if (n > m) return false;
+
         int match = -1;
         int change = -1;
 
