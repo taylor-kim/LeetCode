@@ -23,7 +23,7 @@ class Solution {
         long ans = 0;
 
         for (int i = 0; i <= n; i++) {
-            while (stack.size() > 1 && (i == n || sign * nums[stack.peek()] < sign * nums[i])) {
+            while (stack.size() > 1 && (i == n || sign * nums[stack.peek()] <= sign * nums[i])) {
                 int mid = stack.pop();
                 long subCount = (long)nums[mid] * (i - mid) * (mid - stack.peek());
 
