@@ -1,6 +1,28 @@
 class Solution {
     public boolean canMakeSubsequence(String s, String t) {
-        return editorial(s, t);
+        return editorial2(s, t);
+    }
+
+    public boolean editorial2(String s, String t) {
+        int n = s.length();
+        int m = t.length();
+
+        if (n > m) return false;
+
+        int a = 0;
+        int b = 0;
+
+        for (int i = 0; i < m; i++) {
+            int ch = t.charAt(i);
+
+            b = Math.max(a + 1, b < n && s.charAt(b) == ch ? b + 1 : b);
+
+            if (a < n && s.charAt(a) == ch) {
+                a++;
+            }
+        }
+
+        return b >= n;
     }
     
     public boolean editorial(String s, String t) {
