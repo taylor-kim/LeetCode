@@ -11,7 +11,7 @@ class Solution {
         Stack<Integer> stack = new Stack();
 
         for (int i = 0; i <= n; i++) {
-            while (!stack.isEmpty() && (i == n || nums[stack.peek()] >= nums[i])) {
+            while (!stack.isEmpty() && (i == n || nums[stack.peek()] > nums[i])) {
                 int mid = stack.pop();
                 int left = stack.isEmpty() ? -1 : stack.peek();
 
