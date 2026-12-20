@@ -1,6 +1,42 @@
 class Solution {
     public boolean canMakeSubsequence(String s, String t) {
-        return editorial2(s, t);
+        return editorial3(s, t);
+    }
+
+    public boolean editorial3(String s, String t) {
+        int n = s.length();
+        int m = t.length();
+
+        if (n > m) return false;
+
+        int[] suffix = new int[n + 1];
+
+        Arrays.fill(suffix, -1);
+        suffix[n] = m;
+
+        for (int i = n - 1, j = m - 1; i >= 0 && j >= 0; i--) {
+            while (j >= 0 && t.charAt(j) != s.charAt(i)) {
+                j--;
+            }
+
+            suffix[i] = j--;
+        }
+
+        int prefix = -1;
+
+        for (int i = 0; i < n; i++) {
+            if (suffix[i + 1] - prefix >= 2) return true;
+
+            prefix++;
+
+            while (prefix < m && t.charAt(prefix) != s.charAt(i)) {
+                prefix++;
+            }
+
+            if (prefix >= m) return false;
+        }
+
+        return false;
     }
 
     public boolean editorial2(String s, String t) {
