@@ -1,32 +1,52 @@
 class Solution {
-
     public boolean canMakeSubsequence(String s, String t) {
-        int n = s.length(),
-            m = t.length();
-        if (n > m) {
-            return false;
-        }
+        return editorial(s, t);
+    }
+    
+    public boolean editorial(String s, String t) {
+        int n = s.length();
+        int m = t.length();
 
-        int a = -1;
-        int b = -1;
+        int match = -1;
+        int change = 0;
 
         for (int i = 0; i < n; i++) {
-            char ch = s.charAt(i);
-            while (b + 1 < m && t.charAt(b + 1) != ch) {
-                b++;
-            }
-            b = Math.min(a + 1, b + 1);
+            int ch = s.charAt(i);
 
-            while (a + 1 < m && t.charAt(a + 1) != ch) {
-                a++;
+            while (change + 1 < m && t.charAt(change + 1) != ch) {
+                change++;
             }
-            a++;
 
-            if (b >= m) {
-                return false;
+            change = Math.min(change + 1, match + 1);
+
+            while (match + 1 < m && t.charAt(match + 1) != ch) {
+                match++;
             }
+            match++;
+
+            if (change >= m) return false;
         }
 
         return true;
+    }
+
+    public boolean mySol_mle(String s, String t) {
+        return topdown(s, t, 0, 0, 1, new Boolean[s.length()][t.length()][2]);
+    }
+
+    public boolean topdown(String s, String t, int i, int j, int change, Boolean[][][] memo) {
+        if (i >= s.length()) return true;
+
+        if (j >= t.length()) return false;
+
+        if (memo[i][j][change] != null) return memo[i][j][change];
+
+        if (s.charAt(i) == t.charAt(j)) {
+            return memo[i][j][change] = topdown(s, t, i + 1, j + 1, change, memo);
+        } else if (change > 0) {
+            return memo[i][j][change] = topdown(s, t, i + 1, j + 1, change - 1, memo) || topdown(s, t, i, j + 1, change, memo);
+        } else {
+            return memo[i][j][change] = topdown(s, t, i, j + 1, change, memo);
+        }
     }
 }
