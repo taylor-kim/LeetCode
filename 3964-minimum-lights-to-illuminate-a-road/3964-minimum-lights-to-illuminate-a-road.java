@@ -14,7 +14,7 @@ class Solution {
             }
         }
 
-        diffs[n] = 1;
+        diffs[n] += 1;
 
         int ans = 0;
         int illuminated = 0;
