@@ -20,7 +20,7 @@ class Solution {
             diffs[i] += diffs[i - 1];
         }
 
-        System.out.println(Arrays.toString(diffs));
+        // System.out.println(Arrays.toString(diffs));
 
         int ans = 0;
         int installed = -1;
