@@ -24,7 +24,8 @@ class Solution {
             illuminated += diffs[i];
 
             if (illuminated > 0) {
-                ans += unilluminated / 3 + (unilluminated % 3 == 0 ? 0 : 1);
+                // ans += unilluminated / 3 + (unilluminated % 3 == 0 ? 0 : 1);
+                ans += (unilluminated + 2) / 3;
                 unilluminated = 0;
             } else {
                 unilluminated++;
