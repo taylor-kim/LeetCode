@@ -4,17 +4,17 @@ class Solution {
     }
 
     public String mySol(String[] arr, int k) {
-        Map<String, Integer> map = new LinkedHashMap();
+        Map<String, Integer> counter = new HashMap();
 
         for (String s : arr) {
-            map.put(s, map.getOrDefault(s, 0) + 1);
+            counter.put(s, counter.getOrDefault(s, 0) + 1);
         }
 
-        for (String key : map.keySet()) {
-            if (map.get(key) == 1) {
-                if (--k == 0) {
-                    return key;
-                }
+        for (String s : arr) {
+            if (counter.get(s) == 1) {
+                k--;
+
+                if (k == 0) return s;
             }
         }
 
