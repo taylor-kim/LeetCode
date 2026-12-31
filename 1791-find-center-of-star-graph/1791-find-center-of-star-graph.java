@@ -17,8 +17,6 @@ class Solution {
                 count++;
             }
 
-            // System.out.println("node:%d, count:%d".formatted(node, count));
-
             if (node != edge[1]) {
                 if (--count == 0) {
                     node = edge[1];
@@ -27,8 +25,6 @@ class Solution {
             } else {
                 count++;
             }
-
-            // System.out.println("node:%d, count:%d\n".formatted(node, count));
         }
 
         return node;
