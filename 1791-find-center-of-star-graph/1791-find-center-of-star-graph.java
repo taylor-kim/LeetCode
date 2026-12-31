@@ -9,7 +9,7 @@ class Solution {
 
         for (int[] edge : edges) {
             if (node != edge[0]) {
-                if (--count < 0) {
+                if (--count == 0) {
                     node = edge[0];
                     count = 1;
                 }
@@ -20,7 +20,7 @@ class Solution {
             // System.out.println("node:%d, count:%d".formatted(node, count));
 
             if (node != edge[1]) {
-                if (--count < 0) {
+                if (--count == 0) {
                     node = edge[1];
                     count = 1;
                 }
