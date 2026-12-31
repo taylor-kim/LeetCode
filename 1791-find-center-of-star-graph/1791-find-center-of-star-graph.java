@@ -4,19 +4,33 @@ class Solution {
     }
 
     public int mySol(int[][] edges) {
-        int n = edges.length + 1;
-        int[] count = new int[n + 1];
+        int node = -1;
+        int count = 1;
 
         for (int[] edge : edges) {
-            if (++count[edge[0]] > 1) {
-                return edge[0];
+            if (node != edge[0]) {
+                if (--count == 0) {
+                    node = edge[0];
+                    count = 1;
+                }
+            } else {
+                count++;
             }
 
-            if (++count[edge[1]] > 1) {
-                return edge[1];
+            // System.out.println("node:%d, count:%d".formatted(node, count));
+
+            if (node != edge[1]) {
+                if (--count == 0) {
+                    node = edge[1];
+                    count = 1;
+                }
+            } else {
+                count++;
             }
+
+            // System.out.println("node:%d, count:%d\n".formatted(node, count));
         }
 
-        return -1;
+        return node;
     }
 }
